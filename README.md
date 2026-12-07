@@ -50,6 +50,26 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000 in your browser.
 
+## Contracts (Rust)
+
+A Soroban smart contract for the health pool lives in `contracts/` (crate `mutual-health-pool`, soroban-sdk 30.0.0). It implements the pool the site describes: `init` records the admin and the pool token; the admin enrols members with `add_member`; members pay in with `contribute` (a real token transfer into the pool); members file claims with `file_claim` (amount capped at the current pool balance); members vote Approve/Decline with `vote` (one vote per member per claim, yes- and no-votes both counted); and once yes-votes are a majority of enrolled members, anyone can call `payout` to transfer the claim amount to the claimant in the pool token. Views: `members`, `member_count`, `contributed`, `pool_balance`, `claim`, `claim_count`.
+
+Test it:
+
+```bash
+cd contracts && cargo test
+```
+
+The contract is included as source only and is NOT yet deployed — no contract address is claimed anywhere in this repo.
+
+## Environment
+
+```bash
+cp .env.example .env
+```
+
+Then fill in the values in `.env` (network, Horizon and Soroban RPC URLs, and `CONTRACT_ID` after deploying). `.env` is gitignored and must never be committed.
+
 ## Part of the Stellar Soroban set
 
 - Soroban Playground

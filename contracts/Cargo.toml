@@ -1,0 +1,25 @@
+[package]
+name = "mutual-health-pool"
+version = "0.1.0"
+edition = "2021"
+description = "Mutual Health Pool — a Soroban contract for a community health fund: members pool a Stellar token (e.g. USDC) with monthly contributions, file claims for medical bills, vote on each other's claims, and release funds once a claim has a majority of members behind it."
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = "30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "30.0.0", features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = false
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true

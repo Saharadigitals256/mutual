@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Mutual is a community health fund on Stellar: members pool USDC every month, and when someone faces a medical bill, the group votes to release the money. The pool, the claims, and the votes are all on-chain.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<title>Mutual — A Community Health Fund on Stellar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="sitehead">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Mutual — home">
+      <img src="assets/logo.svg" alt="Mutual" width="176" height="45">
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#how">How it works</a>
+      <a href="#pool">Pool dashboard</a>
+      <a href="#claim">Make a claim</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="#pool">Join the pool</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A community health fund · Built on Stellar &amp; Soroban</p>
+      <h1>When one of us needs help, <em>all of us are there.</em></h1>
+      <p class="lede">Mutual is neighbours looking after each other. Every member puts a little USDC into a shared pool each month. When someone faces a medical bill, the group votes — and the money is released. The pool, the claims, and every vote live on-chain, so everyone can see exactly where the money went.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#pool">See the pool dashboard</a>
+        <a class="hlink" href="#how">How it works &rsaquo;</a>
+      </div>
+      <p class="hero-note">No wallet needed to look around. Nothing on this page moves real money — the dashboard below is an illustrative example pool.</p>
+    </div>
+    <div class="hero-card" aria-label="An example pool at a glance">
+      <div class="hero-card-head">
+        <span class="hero-card-title">The Maple Street pool</span>
+        <span class="badge badge-ok">Open · voting now</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hs-label">Pool balance</span>
+          <strong id="heroBalance">—</strong>
+        </div>
+        <div class="hero-stat">
+          <span class="hs-label">Members</span>
+          <strong id="heroMembers">—</strong>
+        </div>
+        <div class="hero-stat">
+          <span class="hs-label">Open claims</span>
+          <strong id="heroClaims">—</strong>
+        </div>
+      </div>
+      <div class="hero-poolbar">
+        <div class="hp-row"><span>Pool funded this month</span><strong id="heroFundedPct">—</strong></div>
+        <div class="hp-bar"><span id="heroFundedBar" style="width:0%"></span></div>
+        <p class="hp-note" id="heroFundedNote">—</p>
+      </div>
+      <p class="hero-card-foot">Illustrative example pool — not real members, and not real funds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="strip">
+  <div class="wrap strip-inner">
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span><strong>Neighbours, not insurers</strong>People you know decide together — no adjusters, no denied claims in the mail.</span>
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <span><strong>Every dollar is visible</strong>The pool balance, every claim, and every vote are on the ledger for all members to see.</span>
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.4 3.5-5.2 6.5-5.2s5.7 1.8 6.5 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.9.3 5.1 1.9 5.9 4.9"/></svg>
+      <span><strong>Majority rules</strong>A claim is paid only when most of the group says yes. No single person controls the pool.</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2>Four simple steps, start to finish</h2>
+      <p class="sub">No paperwork mountain, no waiting on hold. A small monthly habit, a fair vote, and help that arrives when it matters.</p>
+    </div>
+    <div class="howgrid">
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></span>
+        <span class="how-num">Step 1</span>
+        <h3>Join &amp; contribute</h3>
+        <p>You join a pool of neighbours and contribute a set amount of USDC every month. Your contribution goes straight into the pool contract — never to a person, never to a company.</p>
+      </article>
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path d="M12 7v3M9 10h6"/></svg></span>
+        <span class="how-num">Step 2</span>
+        <h3>Someone needs help</h3>
+        <p>When a member faces a medical bill — a broken arm, a dental emergency, a prescription they can&rsquo;t afford — they make a claim, explain what happened, and attach the bill.</p>
+      </article>
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11.5l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>
+        <span class="how-num">Step 3</span>
+        <h3>The group votes</h3>
+        <p>Every member votes yes or no. The claim, the amount, and the votes are all public on-chain. A claim needs a majority of members behind it before anything can be paid.</p>
+      </article>
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span class="how-num">Step 4</span>
+        <h3>The money is released</h3>
+        <p>Once the vote passes, the pool contract releases the USDC to the member. The payment is recorded on the ledger, and the pool balance updates for everyone to see.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POOL DASHBOARD -->
+<section class="section section-tint" id="pool">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Pool dashboard</p>
+      <h2>The Maple Street pool, live on this page</h2>
+      <p class="sub">This is an illustrative example pool — the members, claims, votes and balance are made-up numbers to show how a real Mutual pool works. No real funds are involved.</p>
+    </div>
+
+    <div class="dash-stats">
+      <div class="stat-card">
+        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.4 3.5-5.2 6.5-5.2s5.7 1.8 6.5 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.9.3 5.1 1.9 5.9 4.9"/></svg></span>
+        <span class="stat-label">Members</span>
+        <strong class="stat-value" id="statMembers">—</strong>
+        <span class="stat-sub">contributing monthly</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+        <span class="stat-label">Monthly contribution</span>
+        <strong class="stat-value" id="statContribution">—</strong>
+        <span class="stat-sub">per member, in USDC</span>
+      </div>
+      <div class="stat-card stat-card-accent">
+        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 1.8 2.6 5 3.2 5 1.4 5 3.3-2.2 3-5 3-5-1.1-5-3"/></svg></span>
+        <span class="stat-label">Pool balance</span>
+        <strong class="stat-value" id="statBalance">—</strong>
+        <span class="stat-sub" id="statBalanceSub">available to pay claims</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11.5l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>
+        <span class="stat-label">Open claims</span>
+        <strong class="stat-value" id="statClaims">—</strong>
+        <span class="stat-sub" id="statClaimsSub">awaiting a vote</span>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card claims-card">
+        <h3>Open claims</h3>
+        <p class="sub">Vote on a claim below. A claim is approved when more than half of the members vote yes — that&rsquo;s <strong id="majorityNote">—</strong> in this pool. Votes on this page are a demo: they update here only, and no funds move.</p>
+        <div id="claimsList" class="claims-list"></div>
+        <p class="claims-empty" id="claimsEmpty" hidden>All claims have been decided. Nice work, neighbours.</p>
+      </div>
+
+      <div class="card members-card">
+        <h3>Members</h3>
+        <p class="sub">First names only, with the month each member joined and their monthly contribution.</p>
+        <table class="members-table">
+          <thead><tr><th>Member</th><th>Joined</th><th>Monthly</th></tr></thead>
+          <tbody id="membersRows"></tbody>
+        </table>
+        <p class="members-foot" id="membersFoot">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAKE A CLAIM -->
+<section class="section" id="claim">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <p class="kicker">Make a claim</p>
+      <h2>Ask the pool for help</h2>
+      <p class="sub">Tell the group what happened and how much you need. Your claim goes straight onto the dashboard above, where every member can vote on it.</p>
+      <p class="plan-note"><strong>A demo form.</strong> Claims submitted here are illustrative: they appear on this page only, votes are not recorded on-chain, and no funds move. A real claim is submitted to the pool contract and voted on by members on Stellar.</p>
+    </div>
+
+    <div class="card claim-form-card">
+      <form id="claimForm" novalidate>
+        <label for="claimName">Your first name</label>
+        <input id="claimName" type="text" placeholder="e.g. Priya" autocomplete="off">
+        <label for="claimAmount">Amount needed (USDC)</label>
+        <input id="claimAmount" type="number" min="1" step="any" placeholder="e.g. 420">
+        <p class="field-hint">The pool currently holds <strong id="claimPoolBalance">—</strong>. Claims larger than the balance can still be listed, but can&rsquo;t be paid in full.</p>
+        <label for="claimReason">What is it for?</label>
+        <select id="claimReason">
+          <option value="" selected>Choose a reason…</option>
+          <option>Emergency care</option>
+          <option>Surgery or procedure</option>
+          <option>Prescription medicine</option>
+          <option>Dental treatment</option>
+          <option>Physical therapy</option>
+          <option>Mental health care</option>
+          <option>Other medical bill</option>
+        </select>
+        <label for="claimNote">What happened? (a few sentences for the group)</label>
+        <textarea id="claimNote" rows="4" placeholder="e.g. I broke my wrist cycling to work. The emergency visit and cast cost $620, and my insurance only covered part of it."></textarea>
+        <button class="btn btn-block" type="submit">Submit my claim</button>
+        <p class="errbox" id="claimErr" role="alert" hidden></p>
+        <p class="okbox" id="claimOk" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MECHANISM / CONTRACTS -->
+<section class="section section-tint" id="contracts">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How the money moves</p>
+      <h2>The pool pattern, in plain sight</h2>
+      <p class="sub">No mystery, no black box. Four small pieces of on-chain logic, and the money only moves when the group says so.</p>
+    </div>
+
+    <div class="mech-grid">
+      <article class="mech-card">
+        <span class="mech-num">01</span>
+        <h3>Monthly contributions</h3>
+        <p>Each member sends their monthly contribution in USDC to the pool contract. The contract records who paid and when — so everyone can see who is keeping the pool full.</p>
+        <p class="mono-line"><span class="mono">contribute(amount) → pool_balance += amount</span></p>
+      </article>
+      <article class="mech-card">
+        <span class="mech-num">02</span>
+        <h3>The claim</h3>
+        <p>A member in need submits a claim: an amount, a reason, and the bill. The claim is public to the whole pool from the moment it is filed — nothing is decided behind closed doors.</p>
+        <p class="mono-line"><span class="mono">file_claim(amount, reason, evidence)</span></p>
+      </article>
+      <article class="mech-card">
+        <span class="mech-num">03</span>
+        <h3>The vote</h3>
+        <p>Every member gets one vote per claim: approve or decline. Votes are recorded on-chain, so the tally can&rsquo;t be quietly changed after the fact.</p>
+        <p class="mono-line"><span class="mono">vote(claim_id, approve) — one vote per member</span></p>
+      </article>
+      <article class="mech-card">
+        <span class="mech-num">04</span>
+        <h3>The release</h3>
+        <p>Once approvals pass a majority of members, anyone can trigger the release. The contract sends the USDC to the claimant and updates the pool balance — the whole payment is visible on the ledger.</p>
+        <p class="mono-line"><span class="mono">release(claim_id) — only after majority approval</span></p>
+      </article>
+    </div>
+
+    <div class="card assets-card">
+      <h3>The asset the pool settles in</h3>
+      <p class="sub">Contributions and payouts settle in USDC on Stellar, through its Stellar Asset Contract (SAC) — a real, deployed, verifiable contract. The pool contract itself has not been deployed, so it is presented here as the mechanism above — never with an invented address.</p>
+      <div class="asset-table-wrap">
+        <table class="asset-table">
+          <thead><tr><th>Asset</th><th>Network</th><th>Stellar Asset Contract</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>USDC</strong><span class="asset-sub">USD Coin</span></td>
+              <td><span class="net-badge net-test">Testnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA" target="_blank" rel="noopener">CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA</a></td>
+              <td><a href="https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+            <tr>
+              <td><strong>USDC</strong><span class="asset-sub">USD Coin</span></td>
+              <td><span class="net-badge net-main">Mainnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/public/contract/CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" target="_blank" rel="noopener">CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75</a></td>
+              <td><a href="https://stellar.expert/explorer/public/contract/CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+            <tr>
+              <td><strong>XLM</strong><span class="asset-sub">Stellar Lumens — for network fees</span></td>
+              <td><span class="net-badge net-test">Testnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC" target="_blank" rel="noopener">CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC</a></td>
+              <td><a href="https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+            <tr>
+              <td><strong>XLM</strong><span class="asset-sub">Stellar Lumens — for network fees</span></td>
+              <td><span class="net-badge net-main">Mainnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/public/contract/CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA" target="_blank" rel="noopener">CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA</a></td>
+              <td><a href="https://stellar.expert/explorer/public/contract/CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin-bottom:0">Sources: the Stellar Asset Contracts above are the canonical SAC deployments listed in Stellar&rsquo;s documentation and verifiable on <a href="https://stellar.expert" target="_blank" rel="noopener">Stellar Expert</a>. No other contract address appears on this page, because the pool contract has not been deployed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <p class="kicker">FAQ</p>
+      <h2>Questions neighbours actually ask</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Who decides whether a claim gets paid?</summary>
+        <p>The members do — all of them. A claim is paid only when more than half of the pool&rsquo;s members vote to approve it. No single person, admin, or company can release the money on their own, and every vote is recorded on-chain for everyone to see.</p>
+      </details>
+      <details>
+        <summary>What if the pool runs out of money?</summary>
+        <p>Then claims wait. A claim can be approved by the group but only paid up to the pool&rsquo;s balance — the contract can never pay out money that isn&rsquo;t there. The group can raise the monthly contribution, pause new claims, or bring in new members to rebuild the balance. That decision is a group vote too.</p>
+      </details>
+      <details>
+        <summary>What stops someone from making a fake claim?</summary>
+        <p>Three things. First, claims are public to the whole pool, with the bill attached — everyone sees what is being asked for and why. Second, the claim needs a majority vote, so a fake claim has to convince most of your neighbours. Third, the claim and the vote are on the ledger permanently, so a pattern of dishonest claims is visible to the whole group.</p>
+      </details>
+      <details>
+        <summary>Can I leave the pool?</summary>
+        <p>Yes. You can stop contributing at any time, and you keep any claims that were already approved for you. What happens to the contributions you already made depends on the pool&rsquo;s own rules — most pools treat past contributions as shared, because they may already have helped someone else. Read the pool&rsquo;s rules before you join.</p>
+      </details>
+      <details>
+        <summary>What happens to my money if I never make a claim?</summary>
+        <p>It stays in the pool, helping other members — that is the point of a mutual fund. Your contributions are not an investment and they don&rsquo;t earn interest. If your pool ever winds down, the remaining balance is divided among members by the pool&rsquo;s own wind-down rule, voted on by the group.</p>
+      </details>
+      <details>
+        <summary>Is Mutual insurance?</summary>
+        <p>No. Mutual is a community fund, not an insurance company. There is no policy, no underwriting, and no guarantee that a claim will be paid — payment depends on the pool&rsquo;s balance and the group&rsquo;s vote. It is a complement to health cover, not a replacement for it. If you need guaranteed cover, talk to a licensed insurer.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="section cta-band">
+  <div class="wrap narrow cta-inner">
+    <h2>Nobody should face a medical bill alone.</h2>
+    <p>A little each month, from each of us — and when one of us needs it, the whole pool is there. That&rsquo;s the whole idea.</p>
+    <a class="btn" href="#pool">See the pool</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.svg" alt="Mutual" width="150" height="38">
+      <p>Built by Mutual.</p>
+      <p class="foot-sub">Mutual is part of the Stellar Soroban set — ten small sites exploring what Soroban can do on Stellar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer navigation">
+      <a href="#how">How it works</a>
+      <a href="#pool">Pool dashboard</a>
+      <a href="#claim">Make a claim</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="foot-fine">Mutual is an educational demonstration of a community health fund on Stellar. The pool, members, claims and votes on this page are illustrative examples — no real funds move, and no wallet is connected. The Stellar Asset Contract addresses on this page are real and verifiable on Stellar Expert; the pool contract is described as a mechanism because it has not been deployed.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="56" viewBox="0 0 220 56" role="img" aria-label="Mutual logo">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Two interlinked circles: neighbours, linked together -->
+    <circle cx="22" cy="28" r="16" fill="#EAF3F1" stroke="#0F5257" stroke-width="3"/>
+    <circle cx="40" cy="28" r="16" fill="none" stroke="#E4572E" stroke-width="3"/>
+    <!-- Heart where the circles meet -->
+    <path d="M31 34.5 C28.5 32 26.5 30.2 26.5 27.8 C26.5 25.8 28.1 24.4 29.9 24.4 C30.7 24.4 31.3 24.8 31.6 25.4 C32.4 24.3 33.4 23.6 34.5 23.6 C36.4 23.6 37.8 25.1 37.8 27 C37.8 29.4 35.4 31.6 31 34.5 Z" fill="#E4572E" stroke="none"/>
+  </g>
+  <text x="66" y="36" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" fill="#0F5257" letter-spacing="0.01em">Mutual</text>
+</svg>

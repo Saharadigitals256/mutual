@@ -6,10 +6,6 @@ A community health fund, run by its members. Everyone pools a little USDC each m
 
 Mutual is a community health fund on Stellar, built around a simple idea: a group of people who look after each other instead of each paying an insurer. Members contribute to a shared pool every month; when a member has a medical bill, they file a claim, the group votes on it, and once a majority approves, the claim is paid from the pool. The site shows how that works with a live pool dashboard — an example pool with members, open claims and vote counts — plus a claim form and approve/decline voting so you can watch a claim reach majority. The contract behind the pattern is the `mutual-health-pool`: the admin enrols members, members contribute, claims are filed and voted on (one vote per member per claim), and a majority yes-vote unlocks the payout. The contract is in this repo as source code; it has not been deployed, so there is no contract address yet. Mutual is a community fund, not insurance.
 
-<img src="frontend/assets/logo.svg" alt="Mutual logo" width="200">
-
-Built by Mutual.
-
 ## What it does
 
 - Pool dashboard: member count, monthly contribution per member, pool balance in USDC, and a list of open claims — each with member name, amount requested, reason, votes for/against, and status — plus a full members list (first names, join month, contribution)
@@ -79,3 +75,5 @@ Then fill in the values in `.env` (network, Horizon and Soroban RPC URLs, and `C
 - Raincover
 - Encore
 - Mutual (this repo)
+
+Built by Mutual.
